@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">
+    <div class="container">
+        <h1>Python基础学练测评平台</h1>
+        <p>面向高校/培训机构的Python基础教学平台，覆盖学-练-考-评全流程</p>
+        <div class="boxes">
+            <div class="box">
+                <h3>学 (Learn)</h3>
+                <p>基础知识讲解，提供Python各模块的详细学习资料和代码示例</p>
+                <a href="{{ url_for('learn') }}">开始学习</a>
+            </div>
+            <div class="box">
+                <h3>练 (Practice)</h3>
+                <p>练习题训练，提供编程挑战和实时反馈，代码风格优化</p>
+                <a href="{{ url_for('practice') }}">开始练习</a>
+            </div>
+            <div class="box">
+                <h3>考 (Exam)</h3>
+                <p>在线考试，支持自动评分，即时生成成绩单和能力分析报告</p>
+                <a href="{{ url_for('exam') }}">开始考试</a>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="container">
+    <div class="content">
+        <h2>数据分析项目训练</h2>
+        <p>通过实际项目练习，掌握Python数据分析技能</p>
+        <ul class="project-list">
+            <li class="project-item">
+                <h3>项目01：电商订单数据清洗</h3>
+                <p>处理缺失值、异常值，格式化时间列，计算总价值</p>
+                <a href="{{ url_for('data_analysis') }}">开始练习</a>
+            </li>
+            <li class="project-item">
+                <h3>项目02：销售数据分组聚合</h3>
+                <p>按产品、地区、时间段分组，计算销售统计指标</p>
+                <a href="{{ url_for('data_analysis') }}">开始练习</a>
+            </li>
+            <li class="project-item">
+                <h3>项目03：购物篮分析</h3>
+                <p>分析商品关联规则，识别热销商品组合</p>
+                <a href="{{ url_for('data_analysis') }}">开始练习</a>
+            </li>
+            <li class="project-item">
+                <h3>项目04：客户聚类分析</h3>
+                <p>使用K-means算法对客户进行聚类，识别不同客户群体</p>
+                <a href="{{ url_for('data_analysis') }}">开始练习</a>
+            </li>
+            <li class="project-item">
+                <h3>项目05：销售数据可视化</h3>
+                <p>使用matplotlib绘制销售趋势图、分布图等</p>
+                <a href="{{ url_for('data_analysis') }}">开始练习</a>
+            </li>
+            <li class="project-item">
+                <h3>项目06：A/B测试分析</h3>
+                <p>分析不同方案的效果差异，进行显著性检验</p>
+                <a href="{{ url_for('data_analysis') }}">开始练习</a>
+            </li>
+            <li class="project-item">
+                <h3>项目07：时间序列分析</h3>
+                <p>分析销售数据的时间趋势，进行单变量预测</p>
+                <a href="{{ url_for('data_analysis') }}">开始练习</a>
+            </li>
+            <li class="project-item">
+                <h3>项目08：特征工程</h3>
+                <p>构建新特征，优化数据结构，为机器学习做准备</p>
+                <a href="{{ url_for('data_analysis') }}">开始练习</a>
+            </li>
+            <li class="project-item">
+                <h3>项目09：异常检测</h3>
+                <p>使用统计方法和机器学习方法识别异常数据</p>
+                <a href="{{ url_for('data_analysis') }}">开始练习</a>
+            </li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

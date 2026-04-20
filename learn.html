@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学习资料 - Python基础学练测评平台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+        .container {
+            width: 80%;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+        header {
+            background: #35424a;
+            color: #ffffff;
+            padding-top: 30px;
+            min-height: 70px;
+            border-bottom: #e8491d 3px solid;
+        }
+        header a {
+            color: #ffffff;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 16px;
+        }
+        header ul {
+            padding: 0;
+            margin: 0;
+            list-style: none;
+            overflow: hidden;
+        }
+        header li {
+            float: left;
+            display: inline;
+            padding: 0 20px 0 20px;
+        }
+        header #branding {
+            float: left;
+        }
+        header #branding h1 {
+            margin: 0;
+        }
+        header nav {
+            float: right;
+            margin-top: 10px;
+        }
+        header .highlight, header .current a {
+            color: #e8491d;
+            font-weight: bold;
+        }
+        header a:hover {
+            color: #cccccc;
+            font-weight: bold;
+        }
+        .content {
+            background: #ffffff;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .content h2 {
+            margin-bottom: 20px;
+            color: #35424a;
+            border-bottom: 2px solid #e8491d;
+            padding-bottom: 10px;
+        }
+        .content h3 {
+            margin-top: 20px;
+            margin-bottom: 10px;
+            color: #35424a;
+        }
+        .content p {
+            margin-bottom: 15px;
+        }
+        .content ul {
+            margin-bottom: 15px;
+            padding-left: 20px;
+        }
+        .content li {
+            margin-bottom: 5px;
+        }
+        .project-list {
+            list-style: none;
+            padding: 0;
+        }
+        .project-item {
+            background: #f9f9f9;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border-left: 4px solid #e8491d;
+        }
+        .project-item h3 {
+            margin-top: 0;
+            margin-bottom: 5px;
+        }
+        .project-item p {
+            margin-bottom: 10px;
+        }
+        .project-item a {
+            display: inline-block;
+            background: #35424a;
+            color: #ffffff;
+            padding: 5px 15px;
+            text-decoration: none;
+            border-radius: 3px;
+            font-size: 14px;
+        }
+        .project-item a:hover {
+            background: #e8491d;
+        }
+        footer {
+            background: #35424a;
+            color: #ffffff;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        .clear {
+            clear: both;
+        }
+        .code-block {
+            background: #f4f4f4;
+            padding: 10px;
+            border-radius: 3px;
+            font-family: monospace;
+            margin-bottom: 15px;
+            white-space: pre-wrap;
+        }
+        .learn-content {
+            display: none;
+        }
+        .learn-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div id="branding">
+                <h1><span class="highlight">Python</span> Learning</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li class="current"><a href="learn.html">学</a></li>
+                    <li><a href="practice.html">练</a></li>
+                    <li><a href="exam.html">考</a></li>
+                    <li><a href="data_analysis.html">数据分析</a></li>
+                    <li><a href="login.html">登录</a></li>
+                    <li><a href="register.html">注册</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <div class="container">
+        <div class="content">
+            <h2>学习资料</h2>
+            <ul class="project-list">
+                <li class="project-item">
+                    <h3>Python基础语法</h3>
+                    <p>变量、数据类型、运算符、控制结构等基础知识</p>
+                    <a href="#" onclick="showLearn('learn1')">查看详情</a>
+                </li>
+                <li class="project-item">
+                    <h3>函数与模块</h3>
+                    <p>函数定义与调用、模块导入、包管理</p>
+                    <a href="#" onclick="showLearn('learn2')">查看详情</a>
+                </li>
+                <li class="project-item">
+                    <h3>面向对象编程</h3>
+                    <p>类与对象、继承、多态、封装</p>
+                    <a href="#" onclick="showLearn('learn3')">查看详情</a>
+                </li>
+                <li class="project-item">
+                    <h3>文件操作</h3>
+                    <p>文件读写、异常处理、上下文管理器</p>
+                    <a href="#" onclick="showLearn('learn4')">查看详情</a>
+                </li>
+                <li class="project-item">
+                    <h3>数据结构</h3>
+                    <p>列表、元组、字典、集合等数据结构的使用</p>
+                    <a href="#" onclick="showLearn('learn5')">查看详情</a>
+                </li>
+                <li class="project-item">
+                    <h3>正则表达式</h3>
+                    <p>正则表达式语法、模式匹配、替换操作</p>
+                    <a href="#" onclick="showLearn('learn6')">查看详情</a>
+                </li>
+                <li class="project-item">
+                    <h3>Python标准库</h3>
+                    <p>常用标准库的使用，如os、sys、datetime等</p>
+                    <a href="#" onclick="showLearn('learn7')">查看详情</a>
+                </li>
+                <li class="project-item">
+                    <h3>第三方库</h3>
+                    <p>NumPy、Pandas、Matplotlib等数据分析库的使用</p>
+                    <a href="#" onclick="showLearn('learn8')">查看详情</a>
+                </li>
+            </ul>
+
+            <!-- Python基础语法 -->
+            <div id="learn1" class="learn-content">
+                <h3>Python基础语法</h3>
+                <h4>1. 变量和数据类型</h4>
+                <p>Python中的基本数据类型包括：</p>
+                <ul>
+                    <li>整数（int）：如 1, 2, 3</li>
+                    <li>浮点数（float）：如 1.0, 2.5, 3.14</li>
+                    <li>字符串（str）：如 "Hello", 'Python'</li>
+                    <li>布尔值（bool）：True, False</li>
+                    <li>列表（list）：如 [1, 2, 3]</li>
+                    <li>元组（tuple）：如 (1, 2, 3)</li>
+                    <li>字典（dict）：如 {"name": "Python", "version": 3.8}</li>
+                    <li>集合（set）：如 {1, 2, 3}</li>
+                </ul>
+                <p>变量赋值：</p>
+                <div class="code-block">
+# 变量赋值
+x = 10
+name = "Python"
+is_true = True
+
+# 多变量赋值
+a, b, c = 1, 2, 3
+                </div>
+
+                <h4>2. 运算符</h4>
+                <p>Python中的运算符包括：</p>
+                <ul>
+                    <li>算术运算符：+, -, *, /, //, %, **</li>
+                    <li>比较运算符：==, !=, >, <, >=, <=</li>
+                    <li>逻辑运算符：and, or, not</li>
+                    <li>赋值运算符：=, +=, -=, *=, /=, //=, %=, **=</li>
+                </ul>
+
+                <h4>3. 控制结构</h4>
+                <p>条件语句：</p>
+                <div class="code-block">
+if x > 0:
+    print("x是正数")
+elif x == 0:
+    print("x是零")
+else:
+    print("x是负数")
+                </div>
+
+                <p>循环语句：</p>
+                <div class="code-block">
+# for循环
+for i in range(5):
+    print(i)
+
+# while循环
+while x > 0:
+    print(x)
+    x -= 1
+                </div>
+            </div>
+
+            <!-- 函数与模块 -->
+            <div id="learn2" class="learn-content">
+                <h3>函数与模块</h3>
+                <h4>1. 函数定义与调用</h4>
+                <div class="code-block">
+def greet(name):
+    """问候函数"""
+    return f"Hello, {name}!"
+
+# 调用函数
+print(greet("Python"))  # 输出：Hello, Python!
+                </div>
+
+                <h4>2. 函数参数</h4>
+                <div class="code-block">
+def add(a, b):
+    return a + b
+
+# 位置参数
+print(add(1, 2))  # 输出：3
+
+# 关键字参数
+print(add(a=1, b=2))  # 输出：3
+
+# 默认参数
+def greet(name, message="Hello"):
+    return f"{message}, {name}!"
+
+print(greet("Python"))  # 输出：Hello, Python!
+print(greet("Python", "Hi"))  # 输出：Hi, Python!
+                </div>
+
+                <h4>3. 模块导入</h4>
+                <div class="code-block">
+# 导入整个模块
+import math
+print(math.sqrt(4))  # 输出：2.0
+
+# 导入模块中的特定函数
+from math import sqrt
+print(sqrt(4))  # 输出：2.0
+
+# 导入模块中的所有函数
+from math import *
+print(sin(0))  # 输出：0.0
+                </div>
+            </div>
+
+            <!-- 面向对象编程 -->
+            <div id="learn3" class="learn-content">
+                <h3>面向对象编程</h3>
+                <h4>1. 类的定义</h4>
+                <div class="code-block">
+class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+    
+    def greet(self):
+        return f"Hello, my name is {self.name}."
+
+# 创建对象
+person = Person("Alice", 30)
+print(person.greet())  # 输出：Hello, my name is Alice.
+                </div>
+
+                <h4>2. 继承</h4>
+                <div class="code-block">
+class Student(Person):
+    def __init__(self, name, age, student_id):
+        super().__init__(name, age)
+        self.student_id = student_id
+    
+    def study(self):
+        return f"{self.name} is studying."
+
+# 创建学生对象
+student = Student("Bob", 20, "12345")
+print(student.greet())  # 输出：Hello, my name is Bob.
+print(student.study())  # 输出：Bob is studying.
+                </div>
+            </div>
+
+            <!-- 文件操作 -->
+            <div id="learn4" class="learn-content">
+                <h3>文件操作</h3>
+                <h4>1. 文件读写</h4>
+                <div class="code-block">
+# 写入文件
+with open("example.txt", "w") as f:
+    f.write("Hello, Python!\n")
+    f.write("This is a test file.")
+
+# 读取文件
+with open("example.txt", "r") as f:
+    content = f.read()
+    print(content)
+                </div>
+
+                <h4>2. 异常处理</h4>
+                <div class="code-block">
+try:
+    with open("non_existent.txt", "r") as f:
+        content = f.read()
+except FileNotFoundError:
+    print("文件不存在！")
+except Exception as e:
+    print(f"发生错误：{e}")
+finally:
+    print("操作完成")
+                </div>
+            </div>
+
+            <!-- 数据结构 -->
+            <div id="learn5" class="learn-content">
+                <h3>数据结构</h3>
+                <h4>1. 列表（List）</h4>
+                <div class="code-block">
+# 创建列表
+fruits = ["apple", "banana", "cherry"]
+
+# 访问元素
+print(fruits[0])  # 输出：apple
+
+# 添加元素
+fruits.append("orange")
+print(fruits)  # 输出：["apple", "banana", "cherry", "orange"]
+
+# 移除元素
+fruits.remove("banana")
+print(fruits)  # 输出：["apple", "cherry", "orange"]
+
+# 排序
+fruits.sort()
+print(fruits)  # 输出：["apple", "cherry", "orange"]
+                </div>
+
+                <h4>2. 字典（Dictionary）</h4>
+                <div class="code-block">
+# 创建字典
+person = {"name": "Alice", "age": 30, "city": "New York"}
+
+# 访问元素
+print(person["name"])  # 输出：Alice
+
+# 添加/修改元素
+person["email"] = "alice@example.com"
+print(person)  # 输出：{"name": "Alice", "age": 30, "city": "New York", "email": "alice@example.com"}
+
+# 移除元素
+del person["age"]
+print(person)  # 输出：{"name": "Alice", "city": "New York", "email": "alice@example.com"}
+                </div>
+            </div>
+
+            <!-- 正则表达式 -->
+            <div id="learn6" class="learn-content">
+                <h3>正则表达式</h3>
+                <h4>1. 基本语法</h4>
+                <ul>
+                    <li>.</li> 匹配任意字符（除了换行符）
+                    <li>^ 匹配字符串开头</li>
+                    <li>$ 匹配字符串结尾</li>
+                    <li>* 匹配前面的字符零次或多次</li>
+                    <li>+ 匹配前面的字符一次或多次</li>
+                    <li>? 匹配前面的字符零次或一次</li>
+                    <li>[...] 匹配方括号内的任意字符</li>
+                    <li>[^...] 匹配除了方括号内的任意字符</li>
+                    <li>\d 匹配数字</li>
+                    <li>\w 匹配字母、数字、下划线</li>
+                    <li>\s 匹配空白字符</li>
+                </ul>
+
+                <h4>2. 使用re模块</h4>
+                <div class="code-block">
+import re
+
+# 匹配邮箱
+pattern = r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+email = "user@example.com"
+if re.match(pattern, email):
+    print("有效的邮箱地址")
+else:
+    print("无效的邮箱地址")
+
+# 替换字符串
+text = "Hello 123 World 456"
+result = re.sub(r"\d+", "X", text)
+print(result)  # 输出：Hello X World X
+                </div>
+            </div>
+
+            <!-- Python标准库 -->
+            <div id="learn7" class="learn-content">
+                <h3>Python标准库</h3>
+                <h4>1. os模块</h4>
+                <div class="code-block">
+import os
+
+# 获取当前目录
+print(os.getcwd())
+
+# 创建目录
+os.makedirs("test", exist_ok=True)
+
+# 列出目录内容
+print(os.listdir("."))
+                </div>
+
+                <h4>2. datetime模块</h4>
+                <div class="code-block">
+from datetime import datetime, timedelta
+
+# 获取当前时间
+now = datetime.now()
+print(now)
+
+# 格式化时间
+print(now.strftime("%Y-%m-%d %H:%M:%S"))
+
+# 时间运算
+tomorrow = now + timedelta(days=1)
+print(tomorrow)
+                </div>
+            </div>
+
+            <!-- 第三方库 -->
+            <div id="learn8" class="learn-content">
+                <h3>第三方库</h3>
+                <h4>1. NumPy</h4>
+                <div class="code-block">
+import numpy as np
+
+# 创建数组
+arr = np.array([1, 2, 3, 4, 5])
+print(arr)
+
+# 数组运算
+print(arr + 1)  # 输出：[2 3 4 5 6]
+print(arr * 2)  # 输出：[ 2  4  6  8 10]
+
+# 数学函数
+print(np.sqrt(arr))  # 输出：[1.         1.41421356 1.73205081 2.         2.23606798]
+                </div>
+
+                <h4>2. Pandas</h4>
+                <div class="code-block">
+import pandas as pd
+
+# 创建DataFrame
+data = {
+    "name": ["Alice", "Bob", "Charlie"],
+    "age": [25, 30, 35],
+    "city": ["New York", "London", "Paris"]
+}
+df = pd.DataFrame(data)
+print(df)
+
+# 读取CSV文件
+# df = pd.read_csv("data.csv")
+
+# 数据操作
+print(df[df["age"] > 28])
+                </div>
+
+                <h4>3. Matplotlib</h4>
+                <div class="code-block">
+import matplotlib.pyplot as plt
+
+# 数据
+x = [1, 2, 3, 4, 5]
+y = [2, 4, 6, 8, 10]
+
+# 绘制折线图
+plt.plot(x, y)
+plt.title("Simple Line Plot")
+plt.xlabel("X-axis")
+plt.ylabel("Y-axis")
+plt.show()
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="clear"></div>
+    <footer>
+        <div class="container">
+            <p>Python基础学练测评平台 &copy; 2026</p>
+        </div>
+    </footer>
+    <script>
+        // 显示学习资料
+        function showLearn(learnId) {
+            // 隐藏所有学习资料
+            const learnContents = document.querySelectorAll('.learn-content');
+            learnContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            // 显示选中的学习资料
+            document.getElementById(learnId).classList.add('active');
+        }
+    </script>
+</body>
+</html>

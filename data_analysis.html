@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据分析项目训练 - Python基础学练测评平台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+        .container {
+            width: 80%;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+        header {
+            background: #35424a;
+            color: #ffffff;
+            padding-top: 30px;
+            min-height: 70px;
+            border-bottom: #e8491d 3px solid;
+        }
+        header a {
+            color: #ffffff;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 16px;
+        }
+        header ul {
+            padding: 0;
+            margin: 0;
+            list-style: none;
+            overflow: hidden;
+        }
+        header li {
+            float: left;
+            display: inline;
+            padding: 0 20px 0 20px;
+        }
+        header #branding {
+            float: left;
+        }
+        header #branding h1 {
+            margin: 0;
+        }
+        header nav {
+            float: right;
+            margin-top: 10px;
+        }
+        header .highlight, header .current a {
+            color: #e8491d;
+            font-weight: bold;
+        }
+        header a:hover {
+            color: #cccccc;
+            font-weight: bold;
+        }
+        .content {
+            background: #ffffff;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .content h2 {
+            margin-bottom: 20px;
+            color: #35424a;
+            border-bottom: 2px solid #e8491d;
+            padding-bottom: 10px;
+        }
+        .content h3 {
+            margin-top: 20px;
+            margin-bottom: 10px;
+            color: #35424a;
+        }
+        .content p {
+            margin-bottom: 15px;
+        }
+        .content ul {
+            margin-bottom: 15px;
+            padding-left: 20px;
+        }
+        .content li {
+            margin-bottom: 5px;
+        }
+        .project-list {
+            list-style: none;
+            padding: 0;
+        }
+        .project-item {
+            background: #f9f9f9;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border-left: 4px solid #e8491d;
+        }
+        .project-item h3 {
+            margin-top: 0;
+            margin-bottom: 5px;
+        }
+        .project-item p {
+            margin-bottom: 10px;
+        }
+        .project-item a {
+            display: inline-block;
+            background: #35424a;
+            color: #ffffff;
+            padding: 5px 15px;
+            text-decoration: none;
+            border-radius: 3px;
+            font-size: 14px;
+        }
+        .project-item a:hover {
+            background: #e8491d;
+        }
+        footer {
+            background: #35424a;
+            color: #ffffff;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        .clear {
+            clear: both;
+        }
+        .question {
+            background: #f9f9f9;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            border-left: 4px solid #e8491d;
+        }
+        .question h4 {
+            margin-bottom: 10px;
+        }
+        .options {
+            margin-left: 20px;
+            margin-bottom: 10px;
+        }
+        .option {
+            margin-bottom: 5px;
+        }
+        .option input {
+            margin-right: 10px;
+        }
+        .submit-btn {
+            background: #e8491d;
+            color: #ffffff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .submit-btn:hover {
+            background: #35424a;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        .result.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .result.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .score {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e8491d;
+            margin-top: 10px;
+        }
+        .code-block {
+            background: #f4f4f4;
+            padding: 10px;
+            border-radius: 3px;
+            font-family: monospace;
+            margin-bottom: 15px;
+            white-space: pre-wrap;
+        }
+        .project-content {
+            display: none;
+        }
+        .project-content.active {
+            display: block;
+        }
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            font-family: monospace;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div id="branding">
+                <h1><span class="highlight">Python</span> Learning</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="learn.html">学</a></li>
+                    <li><a href="practice.html">练</a></li>
+                    <li><a href="exam.html">考</a></li>
+                    <li class="current"><a href="data_analysis.html">数据分析</a></li>
+                    <li><a href="login.html">登录</a></li>
+                    <li><a href="register.html">注册</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <div class="container">
+        <div class="content">
+            <h2>数据分析项目训练</h2>
+            <p>通过实际项目练习，掌握Python数据分析技能</p>
+            <ul class="project-list">
+                <li class="project-item">
+                    <h3>项目01：电商订单数据清洗</h3>
+                    <p>处理缺失值、异常值，格式化时间列，计算总价值</p>
+                    <a href="#" onclick="showProject('project1')">开始练习</a>
+                </li>
+                <li class="project-item">
+                    <h3>项目02：销售数据分组聚合</h3>
+                    <p>按产品、地区、时间段分组，计算销售统计指标</p>
+                    <a href="#" onclick="showProject('project2')">开始练习</a>
+                </li>
+                <li class="project-item">
+                    <h3>项目03：购物篮分析</h3>
+                    <p>分析商品关联规则，识别热销商品组合</p>
+                    <a href="#" onclick="showProject('project3')">开始练习</a>
+                </li>
+                <li class="project-item">
+                    <h3>项目04：客户聚类分析</h3>
+                    <p>使用K-means算法对客户进行聚类，识别不同客户群体</p>
+                    <a href="#" onclick="showProject('project4')">开始练习</a>
+                </li>
+                <li class="project-item">
+                    <h3>项目05：销售数据可视化</h3>
+                    <p>使用matplotlib绘制销售趋势图、分布图等</p>
+                    <a href="#" onclick="showProject('project5')">开始练习</a>
+                </li>
+                <li class="project-item">
+                    <h3>项目06：A/B测试分析</h3>
+                    <p>分析不同方案的效果差异，进行显著性检验</p>
+                    <a href="#" onclick="showProject('project6')">开始练习</a>
+                </li>
+                <li class="project-item">
+                    <h3>项目07：时间序列分析</h3>
+                    <p>分析销售数据的时间趋势，进行单变量预测</p>
+                    <a href="#" onclick="showProject('project7')">开始练习</a>
+                </li>
+                <li class="project-item">
+                    <h3>项目08：特征工程</h3>
+                    <p>构建新特征，优化数据结构，为机器学习做准备</p>
+                    <a href="#" onclick="showProject('project8')">开始练习</a>
+                </li>
+                <li class="project-item">
+                    <h3>项目09：异常检测</h3>
+                    <p>使用统计方法和机器学习方法识别异常数据</p>
+                    <a href="#" onclick="showProject('project9')">开始练习</a>
+                </li>
+            </ul>
+
+            <!-- 项目01：电商订单数据清洗 -->
+            <div id="project1" class="project-content">
+                <h3>项目01：电商订单数据清洗</h3>
+                
+                <div class="question">
+                    <h4>题目1：检测并处理缺失值</h4>
+                    <p>使用Python代码检测数据框中的缺失值，并计算每列的缺失值数量。</p>
+                    <p>假设数据框名为 df，请写出你的答案：</p>
+                    <textarea id="project1-q1" rows="8" cols="80"></textarea>
+                    <button class="submit-btn" onclick="checkProjectAnswer('project1', 'q1')">提交答案</button>
+                    <div id="project1-q1-result"></div>
+                </div>
+
+                <div class="question">
+                    <h4>题目2：填充缺失值</h4>
+                    <p>将数值列的缺失值用该列的平均值填充，将字符串列的缺失值用"未知"填充。请写出你的答案：</p>
+                    <textarea id="project1-q2" rows="8" cols="80"></textarea>
+                    <button class="submit-btn" onclick="checkProjectAnswer('project1', 'q2')">提交答案</button>
+                    <div id="project1-q2-result"></div>
+                </div>
+
+                <div class="question">
+                    <h4>题目3：检测异常值</h4>
+                    <p>使用IQR方法检测数值列中的异常值，返回异常值的索引。请写出你的答案：</p>
+                    <textarea id="project1-q3" rows="8" cols="80"></textarea>
+                    <button class="submit-btn" onclick="checkProjectAnswer('project1', 'q3')">提交答案</button>
+                    <div id="project1-q3-result"></div>
+                </div>
+
+                <div class="question">
+                    <h4>题目4：格式化时间列</h4>
+                    <p>将订单日期列转换为datetime类型，并提取年、月、日。请写出你的答案：</p>
+                    <textarea id="project1-q4" rows="8" cols="80"></textarea>
+                    <button class="submit-btn" onclick="checkProjectAnswer('project1', 'q4')">提交答案</button>
+                    <div id="project1-q4-result"></div>
+                </div>
+
+                <div class="question">
+                    <h4>题目5：计算总价值</h4>
+                    <p>计算每个订单的总价值（数量 × 单价），并添加到新列。请写出你的答案：</p>
+                    <textarea id="project1-q5" rows="8" cols="80"></textarea>
+                    <button class="submit-btn" onclick="checkProjectAnswer('project1', 'q5')">提交答案</button>
+                    <div id="project1-q5-result"></div>
+                </div>
+            </div>
+
+            <!-- 项目02：销售数据分组聚合 -->
+            <div id="project2" class="project-content">
+                <h3>项目02：销售数据分组聚合</h3>
+                
+                <div class="question">
+                    <h4>题目1：按产品分组统计</h4>
+                    <p>按产品名称分组，计算每个产品的销售总额和销售数量。请写出你的答案：</p>
+                    <textarea id="project2-q1" rows="8" cols="80"></textarea>
+                    <button class="submit-btn" onclick="checkProjectAnswer('project2', 'q1')">提交答案</button>
+                    <div id="project2-q1-result"></div>
+                </div>
+
+                <div class="question">
+                    <h4>题目2：按地区分组统计</h4>
+                    <p>按地区分组，计算每个地区的平均订单金额和订单数量。请写出你的答案：</p>
+                    <textarea id="project2-q2" rows="8" cols="80"></textarea>
+                    <button class="submit-btn" onclick="checkProjectAnswer('project2', 'q2')">提交答案</button>
+                    <div id="project2-q2-result"></div>
+                </div>
+
+                <div class="question">
+                    <h4>题目3：多列分组聚合</h4>
+                    <p>按地区和产品分组，计算每个组合的销售总额。请写出你的答案：</p>
+                    <textarea id="project2-q3" rows="8" cols="80"></textarea>
+                    <button class="submit-btn" onclick="checkProjectAnswer('project2', 'q3')">提交答案</button>
+                    <div id="project2-q3-result"></div>
+                </div>
+
+                <div class="question">
+                    <h4>题目4：时间分组聚合</h4>
+                    <p>按年月分组，计算每个月的销售总额和订单数量。请写出你的答案：</p>
+                    <textarea id="project2-q4" rows="8" cols="80"></textarea>
+                    <button class="submit-btn" onclick="checkProjectAnswer('project2', 'q4')">提交答案</button>
+                    <div id="project2-q4-result"></div>
+                </div>
+            </div>
+
+            <!-- 项目03：购物篮分析 -->
+            <div id="project3" class="project-content">
+                <h3>项目03：购物篮分析</h3>
+                
+                <div class="question">
+                    <h4>题目1：统计商品出现频次</h4>
+                    <p>统计每个商品出现的次数，返回频次最高的10个商品。请写出你的答案：</p>
+                    <textarea id="project3-q1" rows="8" cols="80"></textarea>
+                    <button class="submit-btn" onclick="checkProjectAnswer('project3', 'q1')">提交答案</button>
+                    <div id="project3-q1-result"></div>
+                </div>
+
+                <div class="question">
+                    <h4>题目2：计算商品支持度</h4>
+                    <p>计算每个商品的支持度（该商品出现的订单数 / 总订单数）。请写出你的答案：</p>
+                    <textarea id="project3-q2" rows="8" cols="80"></textarea>
+                    <button class="submit-btn" onclick="checkProjectAnswer('project3', 'q2')">提交答案</button>
+                    <div id="project3-q2-result"></div>
+                </div>
+
+                <div class="question">
+                    <h4>题目3：计算置信度</h4>
+                    <p>计算关联规则 {A} -> {B} 的置信度（同时包含A和B的订单数 / 包含A的订单数）。请写出你的答案：</p>
+                    <textarea id="project3-q3" rows="8" cols="80"></textarea>
+                    <button class="submit-btn" onclick="checkProjectAnswer('project3', 'q3')">提交答案</button>
+                    <div id="project3-q3-result"></div>
+                </div>
+            </div>
+
+            <!-- 项目04：客户聚类分析 -->
+            <div id="project4" class="project-content">
+                <h3>项目04：客户聚类分析</h3>
+                
+                <div class="question">
+                    <h4>题目1：数据标准化</h4>
+                    <p>使用StandardScaler对客户特征进行标准化处理。请写出你的答案：</p>
+                    <textarea id="project4-q1" rows="8" cols="80"></textarea>
+                    <button class="submit-btn" onclick="checkProjectAnswer('project4', 'q1')">提交答案</button>
+                    <div id="project4-q1-result"></div>
+                </div>
+
+                <div class="question">
+                    <h4>题目2：K-means聚类</h4>
+                    <p>使用K-means算法将客户分为3个群体。请写出你的答案：</p>
+                    <textarea id="project4-q2" rows="8" cols="80"></textarea>
+                    <button class="submit-btn" onclick="checkProjectAnswer('project4', 'q2')">提交答案</button>
+                    <div id="project4-q2-result"></div>
+                </div>
+
+                <div class="question">
+                    <h4>题目3：确定最优K值</h4>
+                    <p>使用肘部法则确定最优的K值。请写出你的答案：</p>
+                    <textarea id="project4-q3" rows="8" cols="80"></textarea>
+                    <button class="submit-btn" onclick="checkProjectAnswer('project4', 'q3')">提交答案</button>
+                    <div id="project4-q3-result"></div>
+                </div>
+
+                <div class="question">
+                    <h4>题目4：聚类结果分析</h4>
+                    <p>分析每个聚类的特征，计算每个聚类的平均消费额和购买频率。请写出你的答案：</p>
+                    <textarea id="project4-q4" rows="8" cols="80"></textarea>
+                    <button class="submit-btn" onclick="checkProjectAnswer('project4', 'q4')">提交答案</button>
+                    <div id="project4-q4-result"></div>
+                </div>
+            </div>
+
+            <!-- 项目05：销售数据可视化 -->
+            <div id="project5" class="project-content">
+                <h3>项目05：销售数据可视化</h3>
+                
+                <div class="question">
+                    <h4>题目1：绘制销售趋势图</h4>
+                    <p>使用matplotlib绘制月度销售趋势折线图。请写出你的答案：</p>
+                    <textarea id="project5-q1" rows="8" cols="80"></textarea>
+                    <button class="submit-btn" onclick="checkProjectAnswer('project5', 'q1')">提交答案</button>
+                    <div id="project5-q1-result"></div>
+                </div>
+
+                <div class="question">
+                    <h4>题目2：绘制柱状图</h4>
+                    <p>绘制各地区销售总额的柱状图。请写出你的答案：</p>
+                    <textarea id="project5-q2" rows="8" cols="80"></textarea>
+                    <button class="submit-btn" onclick="checkProjectAnswer('project5', 'q2')">提交答案</button>
+                    <div id="project5-q2-result"></div>
+                </div>
+
+                <div class="question">
+                    <h4>题目3：绘制饼图</h4>
+                    <p>绘制各产品类别销售占比的饼图。请写出你的答案：</p>
+                    <textarea id="project5-q3" rows="8" cols="80"></textarea>
+                    <button class="submit-btn" onclick="checkProjectAnswer('project5', 'q3')">提交答案</button>
+                    <div id="project5-q3-result"></div>
+                </div>
+
+                <div class="question">
+                    <h4>题目4：绘制散点图</h4>
+                    <p>绘制客户年龄与消费金额的散点图。请写出你的答案：</p>
+                    <textarea id="project5-q4" rows="8" cols="80"></textarea>
+                    <button class="submit-btn" onclick="checkProjectAnswer('project5', 'q4')">提交答案</button>
+                    <div id="project5-q4-result"></div>
+                </div>
+            </div>
+
+            <!-- 项目06：A/B测试分析 -->
+            <div id="project6" class="project-content">
+                <h3>项目06：A/B测试分析</h3>
+                
+                <div class="question">
+                    <h4>题目1：计算转化率</h4>
+                    <p>计算A组和B组的转化率（转化用户数 / 总用户数）。请写出你的答案：</p>
+                    <textarea id="project6-q1" rows="8" cols="80"></textarea>
+                    <button class="submit-btn" onclick="checkProjectAnswer('project6', 'q1')">提交答案</button>
+                    <div id="project6-q1-result"></div>
+                </div>
+
+                <div class="question">
+                    <h4>题目2：卡方检验</h4>
+                    <p>使用卡方检验判断两组转化率是否有显著差异。请写出你的答案：</p>
+                    <textarea id="project6-q2" rows="8" cols="80"></textarea>
+                    <button class="submit-btn" onclick="checkProjectAnswer('project6', 'q2')">提交答案</button>
+                    <div id="project6-q2-result"></div>
+                </div>
+
+                <div class="question">
+                    <h4>题目3：计算置信区间</h4>
+                    <p>计算B组相对于A组提升率的95%置信区间。请写出你的答案：</p>
+                    <textarea id="project6-q3" rows="8" cols="80"></textarea>
+                    <button class="submit-btn" onclick="checkProjectAnswer('project6', 'q3')">提交答案</button>
+                    <div id="project6-q3-result"></div>
+                </div>
+            </div>
+
+            <!-- 项目07：时间序列分析 -->
+            <div id="project7" class="project-content">
+                <h3>项目07：时间序列分析</h3>
+                
+                <div class="question">
+                    <h4>题目1：时间序列重采样</h4>
+                    <p>将日销售数据重采样为月度数据。请写出你的答案：</p>
+                    <textarea id="project7-q1" rows="8" cols="80"></textarea>
+                    <button class="submit-btn" onclick="checkProjectAnswer('project7', 'q1')">提交答案</button>
+                    <div id="project7-q1-result"></div>
+                </div>
+
+                <div class="question">
+                    <h4>题目2：计算移动平均</h4>
+                    <p>计算7天移动平均和30天移动平均。请写出你的答案：</p>
+                    <textarea id="project7-q2" rows="8" cols="80"></textarea>
+                    <button class="submit-btn" onclick="checkProjectAnswer('project7', 'q2')">提交答案</button>
+                    <div id="project7-q2-result"></div>
+                </div>
+
+                <div class="question">
+                    <h4>题目3：趋势分析</h4>
+                    <p>使用线性回归分析销售趋势。请写出你的答案：</p>
+                    <textarea id="project7-q3" rows="8" cols="80"></textarea>
+                    <button class="submit-btn" onclick="checkProjectAnswer('project7', 'q3')">提交答案</button>
+                    <div id="project7-q3-result"></div>
+                </div>
+
+                <div class="question">
+                    <h4>题目4：季节性分析</h4>
+                    <p>计算月度季节指数。请写出你的答案：</p>
+                    <textarea id="project7-q4" rows="8" cols="80"></textarea>
+                    <button class="submit-btn" onclick="checkProjectAnswer('project7', 'q4')">提交答案</button>
+                    <div id="project7-q4-result"></div>
+                </div>
+            </div>
+
+            <!-- 项目08：特征工程 -->
+            <div id="project8" class="project-content">
+                <h3>项目08：特征工程</h3>
+                
+                <div class="question">
+                    <h4>题目1：数值特征标准化</h4>
+                    <p>使用MinMaxScaler对数值特征进行标准化。请写出你的答案：</p>
+                    <textarea id="project8-q1" rows="8" cols="80"></textarea>
+                    <button class="submit-btn" onclick="checkProjectAnswer('project8', 'q1')">提交答案</button>
+                    <div id="project8-q1-result"></div>
+                </div>
+
+                <div class="question">
+                    <h4>题目2：类别特征编码</h4>
+                    <p>使用One-Hot编码对类别特征进行编码。请写出你的答案：</p>
+                    <textarea id="project8-q2" rows="8" cols="80"></textarea>
+                    <button class="submit-btn" onclick="checkProjectAnswer('project8', 'q2')">提交答案</button>
+                    <div id="project8-q2-result"></div>
+                </div>
+
+                <div class="question">
+                    <h4>题目3：特征组合</h4>
+                    <p>将两个特征组合成一个新的交互特征。请写出你的答案：</p>
+                    <textarea id="project8-q3" rows="8" cols="80"></textarea>
+                    <button class="submit-btn" onclick="checkProjectAnswer('project8', 'q3')">提交答案</button>
+                    <div id="project8-q3-result"></div>
+                </div>
+
+                <div class="question">
+                    <h4>题目4：特征选择</h4>
+                    <p>使用相关系数选择与目标变量相关性最高的特征。请写出你的答案：</p>
+                    <textarea id="project8-q4" rows="8" cols="80"></textarea>
+                    <button class="submit-btn" onclick="checkProjectAnswer('project8', 'q4')">提交答案</button>
+                    <div id="project8-q4-result"></div>
+                </div>
+            </div>
+
+            <!-- 项目09：异常检测 -->
+            <div id="project9" class="project-content">
+                <h3>项目09：异常检测</h3>
+                
+                <div class="question">
+                    <h4>题目1：Z-score异常检测</h4>
+                    <p>使用Z-score方法检测数值列中的异常值（阈值=3）。请写出你的答案：</p>
+                    <textarea id="project9-q1" rows="8" cols="80"></textarea>
+                    <button class="submit-btn" onclick="checkProjectAnswer('project9', 'q1')">提交答案</button>
+                    <div id="project9-q1-result"></div>
+                </div>
+
+                <div class="question">
+                    <h4>题目2：IQR异常检测</h4>
+                    <p>使用IQR方法检测数值列中的异常值。请写出你的答案：</p>
+                    <textarea id="project9-q2" rows="8" cols="80"></textarea>
+                    <button class="submit-btn" onclick="checkProjectAnswer('project9', 'q2')">提交答案</button>
+                    <div id="project9-q2-result"></div>
+                </div>
+
+                <div class="question">
+                    <h4>题目3：孤立森林</h4>
+                    <p>使用IsolationForest算法检测异常值。请写出你的答案：</p>
+                    <textarea id="project9-q3" rows="8" cols="80"></textarea>
+                    <button class="submit-btn" onclick="checkProjectAnswer('project9', 'q3')">提交答案</button>
+                    <div id="project9-q3-result"></div>
+                </div>
+
+                <div class="question">
+                    <h4>题目4：异常值处理</h4>
+                    <p>将检测到的异常值替换为中位数。请写出你的答案：</p>
+                    <textarea id="project9-q4" rows="8" cols="80"></textarea>
+                    <button class="submit-btn" onclick="checkProjectAnswer('project9', 'q4')">提交答案</button>
+                    <div id="project9-q4-result"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="clear"></div>
+    <footer>
+        <div class="container">
+            <p>Python基础学练测评平台 &copy; 2026</p>
+        </div>
+    </footer>
+    <script>
+        // 本地存储功能
+        function saveData(key, data) {
+            localStorage.setItem(key, JSON.stringify(data));
+        }
+        
+        function loadData(key) {
+            const data = localStorage.getItem(key);
+            return data ? JSON.parse(data) : null;
+        }
+        
+        // 初始化用户数据
+        function initUserData() {
+            const userData = loadData('userData');
+            if (!userData) {
+                saveData('userData', {
+                    username: 'guest',
+                    score: 0,
+                    completedExams: [],
+                    completedPractices: [],
+                    completedProjects: {}
+                });
+            }
+        }
+        
+        // 显示项目
+        function showProject(projectId) {
+            // 隐藏所有项目
+            const projectContents = document.querySelectorAll('.project-content');
+            projectContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            // 显示选中的项目
+            document.getElementById(projectId).classList.add('active');
+        }
+        
+        // 检查项目答案
+        function checkProjectAnswer(projectId, questionId) {
+            const answer = document.getElementById(projectId + '-' + questionId).value;
+            const resultDiv = document.getElementById(projectId + '-' + questionId + '-result');
+            
+            let isCorrect = false;
+            let feedback = '';
+            let hasCode = false;
+            
+            // 检查代码是否包含必要的关键词
+            try {
+                // 项目1的评判标准
+                if (projectId === 'project1') {
+                    if (questionId === 'q1') {
+                        // 检测缺失值
+                        hasCode = answer.includes('isnull') || answer.includes('isna') || answer.includes('sum') || answer.includes('missing');
+                        isCorrect = hasCode && (answer.includes('df') || answer.includes('DataFrame'));
+                    } else if (questionId === 'q2') {
+                        // 填充缺失值
+                        hasCode = answer.includes('fillna') || answer.includes('mean') || answer.includes('平均值');
+                        isCorrect = hasCode && (answer.includes('df') || answer.includes('DataFrame'));
+                    } else if (questionId === 'q3') {
+                        // 异常值检测
+                        hasCode = answer.includes('IQR') || answer.includes('quantile') || answer.includes('median');
+                        isCorrect = hasCode && (answer.includes('df') || answer.includes('DataFrame'));
+                    } else if (questionId === 'q4') {
+                        // 时间格式化
+                        hasCode = answer.includes('pd.to_datetime') || answer.includes('datetime') || answer.includes('year') || answer.includes('month') || answer.includes('day');
+                        isCorrect = hasCode && (answer.includes('df') || answer.includes('DataFrame'));
+                    } else if (questionId === 'q5') {
+                        // 计算总价值
+                        hasCode = answer.includes('*') || answer.includes('multiply') || answer.includes('total') || answer.includes('价值');
+                        isCorrect = hasCode && (answer.includes('df') || answer.includes('DataFrame'));
+                    }
+                }
+                // 项目2的评判标准
+                else if (projectId === 'project2') {
+                    if (questionId === 'q1') {
+                        // 按产品分组
+                        hasCode = answer.includes('groupby') || answer.includes('group_by');
+                        isCorrect = hasCode && (answer.includes('sum') || answer.includes('count'));
+                    } else if (questionId === 'q2') {
+                        // 按地区分组
+                        hasCode = answer.includes('groupby') || answer.includes('group_by');
+                        isCorrect = hasCode && (answer.includes('mean') || answer.includes('count'));
+                    } else if (questionId === 'q3') {
+                        // 多列分组
+                        hasCode = answer.includes('groupby') || answer.includes('group_by');
+                        isCorrect = hasCode && answer.includes('[') && answer.includes(']');
+                    } else if (questionId === 'q4') {
+                        // 时间分组
+                        hasCode = answer.includes('groupby') || answer.includes('group_by');
+                        isCorrect = hasCode && (answer.includes('year') || answer.includes('month') || answer.includes('to_period') || answer.includes('resample'));
+                    }
+                }
+                // 项目3的评判标准
+                else if (projectId === 'project3') {
+                    if (questionId === 'q1') {
+                        // 商品频次
+                        hasCode = answer.includes('value_counts') || answer.includes('count') || answer.includes('freq');
+                        isCorrect = hasCode;
+                    } else if (questionId === 'q2') {
+                        // 支持度
+                        hasCode = answer.includes('support') || answer.includes('/') || answer.includes('count') || answer.includes('len');
+                        isCorrect = hasCode;
+                    } else if (questionId === 'q3') {
+                        // 置信度
+                        hasCode = answer.includes('confidence') || answer.includes('conf') || answer.includes('/') || answer.includes('and');
+                        isCorrect = hasCode;
+                    }
+                }
+                // 项目4的评判标准
+                else if (projectId === 'project4') {
+                    if (questionId === 'q1') {
+                        // 数据标准化
+                        hasCode = answer.includes('StandardScaler') || answer.includes('scale') || answer.includes('standard');
+                        isCorrect = hasCode;
+                    } else if (questionId === 'q2') {
+                        // K-means
+                        hasCode = answer.includes('KMeans') || answer.includes('kmeans') || answer.includes('cluster');
+                        isCorrect = hasCode;
+                    } else if (questionId === 'q3') {
+                        // 肘部法则
+                        hasCode = answer.includes('inertia') || answer.includes('elbow') || answer.includes('KMeans');
+                        isCorrect = hasCode;
+                    } else if (questionId === 'q4') {
+                        // 聚类分析
+                        hasCode = answer.includes('mean') || answer.includes('groupby') || answer.includes('cluster');
+                        isCorrect = hasCode;
+                    }
+                }
+                // 项目5的评判标准
+                else if (projectId === 'project5') {
+                    if (questionId === 'q1') {
+                        // 趋势图
+                        hasCode = answer.includes('plot') || answer.includes('line') || answer.includes('plt');
+                        isCorrect = hasCode;
+                    } else if (questionId === 'q2') {
+                        // 柱状图
+                        hasCode = answer.includes('bar') || answer.includes('plt') || answer.includes('plot');
+                        isCorrect = hasCode;
+                    } else if (questionId === 'q3') {
+                        // 饼图
+                        hasCode = answer.includes('pie') || answer.includes('plt');
+                        isCorrect = hasCode;
+                    } else if (questionId === 'q4') {
+                        // 散点图
+                        hasCode = answer.includes('scatter') || answer.includes('plt') || answer.includes('plot');
+                        isCorrect = hasCode;
+                    }
+                }
+                // 项目6的评判标准
+                else if (projectId === 'project6') {
+                    if (questionId === 'q1') {
+                        // 转化率
+                        hasCode = answer.includes('/') || answer.includes('rate') || answer.includes('转化');
+                        isCorrect = hasCode;
+                    } else if (questionId === 'q2') {
+                        // 卡方检验
+                        hasCode = answer.includes('chi2') || answer.includes('chi_square') || answer.includes('fisher');
+                        isCorrect = hasCode;
+                    } else if (questionId === 'q3') {
+                        // 置信区间
+                        hasCode = answer.includes('confidence') || answer.includes('interval') || answer.includes('ci') || answer.includes('置信');
+                        isCorrect = hasCode;
+                    }
+                }
+                // 项目7的评判标准
+                else if (projectId === 'project7') {
+                    if (questionId === 'q1') {
+                        // 重采样
+                        hasCode = answer.includes('resample') || answer.includes('groupby') || answer.includes('to_period');
+                        isCorrect = hasCode;
+                    } else if (questionId === 'q2') {
+                        // 移动平均
+                        hasCode = answer.includes('rolling') || answer.includes('移动') || answer.includes('mean');
+                        isCorrect = hasCode;
+                    } else if (questionId === 'q3') {
+                        // 趋势分析
+                        hasCode = answer.includes('linear') || answer.includes('trend') || answer.includes('回归') || answer.includes('LinearRegression');
+                        isCorrect = hasCode;
+                    } else if (questionId === 'q4') {
+                        // 季节性
+                        hasCode = answer.includes('season') || answer.includes('季节') || answer.includes('index');
+                        isCorrect = hasCode;
+                    }
+                }
+                // 项目8的评判标准
+                else if (projectId === 'project8') {
+                    if (questionId === 'q1') {
+                        // 标准化
+                        hasCode = answer.includes('MinMaxScaler') || answer.includes('StandardScaler') || answer.includes('scale');
+                        isCorrect = hasCode;
+                    } else if (questionId === 'q2') {
+                        // One-Hot编码
+                        hasCode = answer.includes('get_dummies') || answer.includes('OneHot') || answer.includes('onehot');
+                        isCorrect = hasCode;
+                    } else if (questionId === 'q3') {
+                        // 特征组合
+                        hasCode = answer.includes('*') || answer.includes('+') || answer.includes('combine') || answer.includes('交互');
+                        isCorrect = hasCode;
+                    } else if (questionId === 'q4') {
+                        // 特征选择
+                        hasCode = answer.includes('corr') || answer.includes('select') || answer.includes('相关');
+                        isCorrect = hasCode;
+                    }
+                }
+                // 项目9的评判标准
+                else if (projectId === 'project9') {
+                    if (questionId === 'q1') {
+                        // Z-score
+                        hasCode = answer.includes('zscore') || answer.includes('z-score') || answer.includes('std') || answer.includes('mean');
+                        isCorrect = hasCode;
+                    } else if (questionId === 'q2') {
+                        // IQR
+                        hasCode = answer.includes('IQR') || answer.includes('quantile') || answer.includes('median');
+                        isCorrect = hasCode;
+                    } else if (questionId === 'q3') {
+                        // 孤立森林
+                        hasCode = answer.includes('IsolationForest') || answer.includes('iforest');
+                        isCorrect = hasCode;
+                    } else if (questionId === 'q4') {
+                        // 异常值处理
+                        hasCode = answer.includes('median') || answer.includes('replace') || answer.includes('中位数');
+                        isCorrect = hasCode;
+                    }
+                }
+                
+                feedback = isCorrect ? '答案正确！你的代码包含了正确的分析方法。' : '答案不完全正确，请检查你的代码是否包含了必要的分析方法和正确的变量名。';
+            } catch (e) {
+                feedback = '代码执行出错：' + e.message;
+            }
+            
+            // 显示结果
+            resultDiv.innerHTML = `
+                <div class="result ${isCorrect ? 'correct' : 'incorrect'}">
+                    <p>${feedback}</p>
+                </div>
+            `;
+            
+            // 更新用户数据
+            if (isCorrect) {
+                const userData = loadData('userData');
+                if (userData) {
+                    if (!userData.completedProjects[projectId]) {
+                        userData.completedProjects[projectId] = {};
+                    }
+                    if (!userData.completedProjects[projectId][questionId]) {
+                        userData.completedProjects[projectId][questionId] = true;
+                        userData.score += 5; // 每完成一个题目加5分
+                        saveData('userData', userData);
+                    }
+                }
+            }
+        }
+        
+        // 页面加载时初始化
+        window.onload = function() {
+            initUserData();
+        };
+    </script>
+</body>
+</html>

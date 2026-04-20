@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>练习题 - Python基础学练测评平台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+        .container {
+            width: 80%;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+        header {
+            background: #35424a;
+            color: #ffffff;
+            padding-top: 30px;
+            min-height: 70px;
+            border-bottom: #e8491d 3px solid;
+        }
+        header a {
+            color: #ffffff;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 16px;
+        }
+        header ul {
+            padding: 0;
+            margin: 0;
+            list-style: none;
+            overflow: hidden;
+        }
+        header li {
+            float: left;
+            display: inline;
+            padding: 0 20px 0 20px;
+        }
+        header #branding {
+            float: left;
+        }
+        header #branding h1 {
+            margin: 0;
+        }
+        header nav {
+            float: right;
+            margin-top: 10px;
+        }
+        header .highlight, header .current a {
+            color: #e8491d;
+            font-weight: bold;
+        }
+        header a:hover {
+            color: #cccccc;
+            font-weight: bold;
+        }
+        .content {
+            background: #ffffff;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .content h2 {
+            margin-bottom: 20px;
+            color: #35424a;
+            border-bottom: 2px solid #e8491d;
+            padding-bottom: 10px;
+        }
+        .content h3 {
+            margin-top: 20px;
+            margin-bottom: 10px;
+            color: #35424a;
+        }
+        .content p {
+            margin-bottom: 15px;
+        }
+        .content ul {
+            margin-bottom: 15px;
+            padding-left: 20px;
+        }
+        .content li {
+            margin-bottom: 5px;
+        }
+        .project-list {
+            list-style: none;
+            padding: 0;
+        }
+        .project-item {
+            background: #f9f9f9;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border-left: 4px solid #e8491d;
+        }
+        .project-item h3 {
+            margin-top: 0;
+            margin-bottom: 5px;
+        }
+        .project-item p {
+            margin-bottom: 10px;
+        }
+        .project-item a {
+            display: inline-block;
+            background: #35424a;
+            color: #ffffff;
+            padding: 5px 15px;
+            text-decoration: none;
+            border-radius: 3px;
+            font-size: 14px;
+        }
+        .project-item a:hover {
+            background: #e8491d;
+        }
+        footer {
+            background: #35424a;
+            color: #ffffff;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        .clear {
+            clear: both;
+        }
+        .question {
+            background: #f9f9f9;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            border-left: 4px solid #e8491d;
+        }
+        .question h4 {
+            margin-bottom: 10px;
+        }
+        .options {
+            margin-left: 20px;
+            margin-bottom: 10px;
+        }
+        .option {
+            margin-bottom: 5px;
+        }
+        .option input {
+            margin-right: 10px;
+        }
+        .submit-btn {
+            background: #e8491d;
+            color: #ffffff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .submit-btn:hover {
+            background: #35424a;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        .result.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .result.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .score {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e8491d;
+            margin-top: 10px;
+        }
+        .code-block {
+            background: #f4f4f4;
+            padding: 10px;
+            border-radius: 3px;
+            font-family: monospace;
+            margin-bottom: 15px;
+            white-space: pre-wrap;
+        }
+        .practice-content {
+            display: none;
+        }
+        .practice-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div id="branding">
+                <h1><span class="highlight">Python</span> Learning</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="learn.html">学</a></li>
+                    <li class="current"><a href="practice.html">练</a></li>
+                    <li><a href="exam.html">考</a></li>
+                    <li><a href="data_analysis.html">数据分析</a></li>
+                    <li><a href="login.html">登录</a></li>
+                    <li><a href="register.html">注册</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <div class="container">
+        <div class="content">
+            <h2>练习题</h2>
+            <ul class="project-list">
+                <li class="project-item">
+                    <h3>基础练习题1：计算阶乘</h3>
+                    <p>编写函数计算一个数的阶乘</p>
+                    <a href="#" onclick="showPractice('practice1')">开始练习</a>
+                </li>
+                <li class="project-item">
+                    <h3>基础练习题2：斐波那契数列</h3>
+                    <p>生成指定长度的斐波那契数列</p>
+                    <a href="#" onclick="showPractice('practice2')">开始练习</a>
+                </li>
+                <li class="project-item">
+                    <h3>基础练习题3：质数判断</h3>
+                    <p>判断一个数是否为质数</p>
+                    <a href="#" onclick="showPractice('practice3')">开始练习</a>
+                </li>
+                <li class="project-item">
+                    <h3>基础练习题4：字符串反转</h3>
+                    <p>编写函数反转字符串</p>
+                    <a href="#" onclick="showPractice('practice4')">开始练习</a>
+                </li>
+                <li class="project-item">
+                    <h3>基础练习题5：列表排序</h3>
+                    <p>实现冒泡排序算法</p>
+                    <a href="#" onclick="showPractice('practice5')">开始练习</a>
+                </li>
+            </ul>
+
+            <!-- 练习题1：计算阶乘 -->
+            <div id="practice1" class="practice-content">
+                <div class="question">
+                    <h4>题目：编写函数计算一个数的阶乘</h4>
+                    <p>要求：</p>
+                    <ul>
+                        <li>函数名为 factorial</li>
+                        <li>参数为一个整数 n</li>
+                        <li>返回 n 的阶乘</li>
+                        <li>当 n 为 0 时，返回 1</li>
+                    </ul>
+                    <p>示例：</p>
+                    <div class="code-block">
+print(factorial(5))  # 输出：120
+print(factorial(0))  # 输出：1
+                    </div>
+                    <p>请写出你的答案：</p>
+                    <textarea id="practice1-answer" rows="10" cols="80"></textarea>
+                    <button class="submit-btn" onclick="checkPractice('practice1')">提交答案</button>
+                    <div id="practice1-result"></div>
+                </div>
+            </div>
+
+            <!-- 练习题2：斐波那契数列 -->
+            <div id="practice2" class="practice-content">
+                <div class="question">
+                    <h4>题目：生成指定长度的斐波那契数列</h4>
+                    <p>要求：</p>
+                    <ul>
+                        <li>函数名为 fibonacci</li>
+                        <li>参数为一个整数 n</li>
+                        <li>返回长度为 n 的斐波那契数列列表</li>
+                        <li>斐波那契数列的前两个数为 0 和 1</li>
+                    </ul>
+                    <p>示例：</p>
+                    <div class="code-block">
+print(fibonacci(5))  # 输出：[0, 1, 1, 2, 3]
+print(fibonacci(8))  # 输出：[0, 1, 1, 2, 3, 5, 8, 13]
+                    </div>
+                    <p>请写出你的答案：</p>
+                    <textarea id="practice2-answer" rows="10" cols="80"></textarea>
+                    <button class="submit-btn" onclick="checkPractice('practice2')">提交答案</button>
+                    <div id="practice2-result"></div>
+                </div>
+            </div>
+
+            <!-- 练习题3：质数判断 -->
+            <div id="practice3" class="practice-content">
+                <div class="question">
+                    <h4>题目：判断一个数是否为质数</h4>
+                    <p>要求：</p>
+                    <ul>
+                        <li>函数名为 is_prime</li>
+                        <li>参数为一个整数 n</li>
+                        <li>如果 n 是质数，返回 True，否则返回 False</li>
+                        <li>质数定义：大于 1 的自然数，除了 1 和它本身之外，没有其他因数</li>
+                    </ul>
+                    <p>示例：</p>
+                    <div class="code-block">
+print(is_prime(7))  # 输出：True
+print(is_prime(4))  # 输出：False
+                    </div>
+                    <p>请写出你的答案：</p>
+                    <textarea id="practice3-answer" rows="10" cols="80"></textarea>
+                    <button class="submit-btn" onclick="checkPractice('practice3')">提交答案</button>
+                    <div id="practice3-result"></div>
+                </div>
+            </div>
+
+            <!-- 练习题4：字符串反转 -->
+            <div id="practice4" class="practice-content">
+                <div class="question">
+                    <h4>题目：编写函数反转字符串</h4>
+                    <p>要求：</p>
+                    <ul>
+                        <li>函数名为 reverse_string</li>
+                        <li>参数为一个字符串 s</li>
+                        <li>返回反转后的字符串</li>
+                    </ul>
+                    <p>示例：</p>
+                    <div class="code-block">
+print(reverse_string("hello"))  # 输出："olleh"
+print(reverse_string("Python"))  # 输出："nohtyP"
+                    </div>
+                    <p>请写出你的答案：</p>
+                    <textarea id="practice4-answer" rows="10" cols="80"></textarea>
+                    <button class="submit-btn" onclick="checkPractice('practice4')">提交答案</button>
+                    <div id="practice4-result"></div>
+                </div>
+            </div>
+
+            <!-- 练习题5：列表排序 -->
+            <div id="practice5" class="practice-content">
+                <div class="question">
+                    <h4>题目：实现冒泡排序算法</h4>
+                    <p>要求：</p>
+                    <ul>
+                        <li>函数名为 bubble_sort</li>
+                        <li>参数为一个列表 lst</li>
+                        <li>返回排序后的列表</li>
+                        <li>使用冒泡排序算法</li>
+                    </ul>
+                    <p>示例：</p>
+                    <div class="code-block">
+print(bubble_sort([3, 1, 4, 1, 5, 9, 2, 6]))  # 输出：[1, 1, 2, 3, 4, 5, 6, 9]
+                    </div>
+                    <p>请写出你的答案：</p>
+                    <textarea id="practice5-answer" rows="10" cols="80"></textarea>
+                    <button class="submit-btn" onclick="checkPractice('practice5')">提交答案</button>
+                    <div id="practice5-result"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="clear"></div>
+    <footer>
+        <div class="container">
+            <p>Python基础学练测评平台 &copy; 2026</p>
+        </div>
+    </footer>
+    <script>
+        // 本地存储功能
+        function saveData(key, data) {
+            localStorage.setItem(key, JSON.stringify(data));
+        }
+        
+        function loadData(key) {
+            const data = localStorage.getItem(key);
+            return data ? JSON.parse(data) : null;
+        }
+        
+        // 初始化用户数据
+        function initUserData() {
+            const userData = loadData('userData');
+            if (!userData) {
+                saveData('userData', {
+                    username: 'guest',
+                    score: 0,
+                    completedExams: [],
+                    completedPractices: []
+                });
+            }
+        }
+        
+        // 显示练习题
+        function showPractice(practiceId) {
+            // 隐藏所有练习题
+            const practiceContents = document.querySelectorAll('.practice-content');
+            practiceContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            // 显示选中的练习题
+            document.getElementById(practiceId).classList.add('active');
+        }
+        
+        // 检查练习题答案
+        function checkPractice(practiceId) {
+            const answer = document.getElementById(practiceId + '-answer').value;
+            const resultDiv = document.getElementById(practiceId + '-result');
+            
+            let isCorrect = false;
+            let feedback = '';
+            
+            switch(practiceId) {
+                case 'practice1':
+                    // 检查阶乘函数
+                    try {
+                        // 创建函数并测试
+                        const testFunction = new Function('n', answer);
+                        const test1 = testFunction(5) === 120;
+                        const test2 = testFunction(0) === 1;
+                        const test3 = testFunction(3) === 6;
+                        isCorrect = test1 && test2 && test3;
+                        feedback = isCorrect ? '答案正确！' : '答案错误，请检查你的代码。';
+                    } catch (e) {
+                        feedback = '代码执行出错：' + e.message;
+                    }
+                    break;
+                
+                case 'practice2':
+                    // 检查斐波那契数列函数
+                    try {
+                        const testFunction = new Function('n', answer);
+                        const test1 = JSON.stringify(testFunction(5)) === JSON.stringify([0, 1, 1, 2, 3]);
+                        const test2 = JSON.stringify(testFunction(8)) === JSON.stringify([0, 1, 1, 2, 3, 5, 8, 13]);
+                        isCorrect = test1 && test2;
+                        feedback = isCorrect ? '答案正确！' : '答案错误，请检查你的代码。';
+                    } catch (e) {
+                        feedback = '代码执行出错：' + e.message;
+                    }
+                    break;
+                
+                case 'practice3':
+                    // 检查质数判断函数
+                    try {
+                        const testFunction = new Function('n', answer);
+                        const test1 = testFunction(7) === true;
+                        const test2 = testFunction(4) === false;
+                        const test3 = testFunction(11) === true;
+                        const test4 = testFunction(1) === false;
+                        isCorrect = test1 && test2 && test3 && test4;
+                        feedback = isCorrect ? '答案正确！' : '答案错误，请检查你的代码。';
+                    } catch (e) {
+                        feedback = '代码执行出错：' + e.message;
+                    }
+                    break;
+                
+                case 'practice4':
+                    // 检查字符串反转函数
+                    try {
+                        const testFunction = new Function('s', answer);
+                        const test1 = testFunction('hello') === 'olleh';
+                        const test2 = testFunction('Python') === 'nohtyP';
+                        const test3 = testFunction('') === '';
+                        isCorrect = test1 && test2 && test3;
+                        feedback = isCorrect ? '答案正确！' : '答案错误，请检查你的代码。';
+                    } catch (e) {
+                        feedback = '代码执行出错：' + e.message;
+                    }
+                    break;
+                
+                case 'practice5':
+                    // 检查冒泡排序函数
+                    try {
+                        const testFunction = new Function('lst', answer);
+                        const test1 = JSON.stringify(testFunction([3, 1, 4, 1, 5, 9, 2, 6])) === JSON.stringify([1, 1, 2, 3, 4, 5, 6, 9]);
+                        const test2 = JSON.stringify(testFunction([9, 8, 7, 6, 5, 4, 3, 2, 1])) === JSON.stringify([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+                        isCorrect = test1 && test2;
+                        feedback = isCorrect ? '答案正确！' : '答案错误，请检查你的代码。';
+                    } catch (e) {
+                        feedback = '代码执行出错：' + e.message;
+                    }
+                    break;
+            }
+            
+            // 显示结果
+            resultDiv.innerHTML = `
+                <div class="result ${isCorrect ? 'correct' : 'incorrect'}">
+                    <p>${feedback}</p>
+                </div>
+            `;
+            
+            // 更新用户数据
+            if (isCorrect) {
+                const userData = loadData('userData');
+                if (userData) {
+                    if (!userData.completedPractices.includes(practiceId)) {
+                        userData.completedPractices.push(practiceId);
+                        userData.score += 10; // 每完成一个练习加10分
+                        saveData('userData', userData);
+                    }
+                }
+            }
+        }
+        
+        // 页面加载时初始化
+        window.onload = function() {
+            initUserData();
+        };
+    </script>
+</body>
+</html>

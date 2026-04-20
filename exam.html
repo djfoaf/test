@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在线考试 - Python基础学练测评平台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+        .container {
+            width: 80%;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+        header {
+            background: #35424a;
+            color: #ffffff;
+            padding-top: 30px;
+            min-height: 70px;
+            border-bottom: #e8491d 3px solid;
+        }
+        header a {
+            color: #ffffff;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 16px;
+        }
+        header ul {
+            padding: 0;
+            margin: 0;
+            list-style: none;
+            overflow: hidden;
+        }
+        header li {
+            float: left;
+            display: inline;
+            padding: 0 20px 0 20px;
+        }
+        header #branding {
+            float: left;
+        }
+        header #branding h1 {
+            margin: 0;
+        }
+        header nav {
+            float: right;
+            margin-top: 10px;
+        }
+        header .highlight, header .current a {
+            color: #e8491d;
+            font-weight: bold;
+        }
+        header a:hover {
+            color: #cccccc;
+            font-weight: bold;
+        }
+        .content {
+            background: #ffffff;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .content h2 {
+            margin-bottom: 20px;
+            color: #35424a;
+            border-bottom: 2px solid #e8491d;
+            padding-bottom: 10px;
+        }
+        .content h3 {
+            margin-top: 20px;
+            margin-bottom: 10px;
+            color: #35424a;
+        }
+        .content p {
+            margin-bottom: 15px;
+        }
+        .content ul {
+            margin-bottom: 15px;
+            padding-left: 20px;
+        }
+        .content li {
+            margin-bottom: 5px;
+        }
+        .project-list {
+            list-style: none;
+            padding: 0;
+        }
+        .project-item {
+            background: #f9f9f9;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border-left: 4px solid #e8491d;
+        }
+        .project-item h3 {
+            margin-top: 0;
+            margin-bottom: 5px;
+        }
+        .project-item p {
+            margin-bottom: 10px;
+        }
+        .project-item a {
+            display: inline-block;
+            background: #35424a;
+            color: #ffffff;
+            padding: 5px 15px;
+            text-decoration: none;
+            border-radius: 3px;
+            font-size: 14px;
+        }
+        .project-item a:hover {
+            background: #e8491d;
+        }
+        footer {
+            background: #35424a;
+            color: #ffffff;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        .clear {
+            clear: both;
+        }
+        .question {
+            background: #f9f9f9;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            border-left: 4px solid #e8491d;
+        }
+        .question h4 {
+            margin-bottom: 10px;
+        }
+        .options {
+            margin-left: 20px;
+            margin-bottom: 10px;
+        }
+        .option {
+            margin-bottom: 5px;
+        }
+        .option input {
+            margin-right: 10px;
+        }
+        .submit-btn {
+            background: #e8491d;
+            color: #ffffff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .submit-btn:hover {
+            background: #35424a;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        .result.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .result.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .score {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e8491d;
+            margin-top: 10px;
+        }
+        .code-block {
+            background: #f4f4f4;
+            padding: 10px;
+            border-radius: 3px;
+            font-family: monospace;
+            margin-bottom: 15px;
+            white-space: pre-wrap;
+        }
+        .exam-content {
+            display: none;
+        }
+        .exam-content.active {
+            display: block;
+        }
+        .timer {
+            background: #35424a;
+            color: #ffffff;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div id="branding">
+                <h1><span class="highlight">Python</span> Learning</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="learn.html">学</a></li>
+                    <li><a href="practice.html">练</a></li>
+                    <li class="current"><a href="exam.html">考</a></li>
+                    <li><a href="data_analysis.html">数据分析</a></li>
+                    <li><a href="login.html">登录</a></li>
+                    <li><a href="register.html">注册</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <div class="container">
+        <div class="content">
+            <h2>在线考试</h2>
+            <ul class="project-list">
+                <li class="project-item">
+                    <h3>Python基础考试</h3>
+                    <p>包含10道选择题和3道编程题，考试时长60分钟</p>
+                    <a href="#" onclick="startExam('exam1')">开始考试</a>
+                </li>
+                <li class="project-item">
+                    <h3>Python进阶考试</h3>
+                    <p>包含15道选择题和5道编程题，考试时长90分钟</p>
+                    <a href="#" onclick="startExam('exam2')">开始考试</a>
+                </li>
+                <li class="project-item">
+                    <h3>数据分析专项考试</h3>
+                    <p>包含12道选择题和4道编程题，考试时长120分钟</p>
+                    <a href="#" onclick="startExam('exam3')">开始考试</a>
+                </li>
+            </ul>
+
+            <!-- Python基础考试 -->
+            <div id="exam1" class="exam-content">
+                <div class="timer" id="exam1-timer">剩余时间：60:00</div>
+                <h3>Python基础考试</h3>
+                
+                <!-- 选择题 -->
+                <h4>一、选择题（每题5分，共50分）</h4>
+                <div class="question">
+                    <h4>1. Python中用来定义函数的关键字是？</h4>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q1" value="A"> A. def</div>
+                        <div class="option"><input type="radio" name="q1" value="B"> B. function</div>
+                        <div class="option"><input type="radio" name="q1" value="C"> C. func</div>
+                        <div class="option"><input type="radio" name="q1" value="D"> D. define</div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h4>2. Python中用来导入模块的关键字是？</h4>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q2" value="A"> A. import</div>
+                        <div class="option"><input type="radio" name="q2" value="B"> B. include</div>
+                        <div class="option"><input type="radio" name="q2" value="C"> C. require</div>
+                        <div class="option"><input type="radio" name="q2" value="D"> D. load</div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h4>3. Python中表示注释的符号是？</h4>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q3" value="A"> A. //</div>
+                        <div class="option"><input type="radio" name="q3" value="B"> B. /* */</div>
+                        <div class="option"><input type="radio" name="q3" value="C"> C. #</div>
+                        <div class="option"><input type="radio" name="q3" value="D"> D. --</div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h4>4. Python中列表的符号是？</h4>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q4" value="A"> A. ()</div>
+                        <div class="option"><input type="radio" name="q4" value="B"> B. []</div>
+                        <div class="option"><input type="radio" name="q4" value="C"> C. {}</div>
+                        <div class="option"><input type="radio" name="q4" value="D"> D. <></div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h4>5. Python中字典的符号是？</h4>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q5" value="A"> A. ()</div>
+                        <div class="option"><input type="radio" name="q5" value="B"> B. []</div>
+                        <div class="option"><input type="radio" name="q5" value="C"> C. {}</div>
+                        <div class="option"><input type="radio" name="q5" value="D"> D. <></div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h4>6. Python中用于循环的关键字是？</h4>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q6" value="A"> A. for</div>
+                        <div class="option"><input type="radio" name="q6" value="B"> B. loop</div>
+                        <div class="option"><input type="radio" name="q6" value="C"> C. while</div>
+                        <div class="option"><input type="radio" name="q6" value="D"> D. A和C</div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h4>7. Python中用于条件判断的关键字是？</h4>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q7" value="A"> A. if</div>
+                        <div class="option"><input type="radio" name="q7" value="B"> B. else</div>
+                        <div class="option"><input type="radio" name="q7" value="C"> C. elif</div>
+                        <div class="option"><input type="radio" name="q7" value="D"> D. 以上都是</div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h4>8. Python中字符串的方法不包括？</h4>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q8" value="A"> A. upper()</div>
+                        <div class="option"><input type="radio" name="q8" value="B"> B. lower()</div>
+                        <div class="option"><input type="radio" name="q8" value="C"> C. sort()</div>
+                        <div class="option"><input type="radio" name="q8" value="D"> D. replace()</div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h4>9. Python中用于异常处理的关键字是？</h4>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q9" value="A"> A. try</div>
+                        <div class="option"><input type="radio" name="q9" value="B"> B. except</div>
+                        <div class="option"><input type="radio" name="q9" value="C"> C. finally</div>
+                        <div class="option"><input type="radio" name="q9" value="D"> D. 以上都是</div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h4>10. Python中类的定义使用的关键字是？</h4>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q10" value="A"> A. class</div>
+                        <div class="option"><input type="radio" name="q10" value="B"> B. def</div>
+                        <div class="option"><input type="radio" name="q10" value="C"> C. struct</div>
+                        <div class="option"><input type="radio" name="q10" value="D"> D. type</div>
+                    </div>
+                </div>
+                
+                <!-- 编程题 -->
+                <h4>二、编程题（每题16.67分，共50分）</h4>
+                <div class="question">
+                    <h4>1. 编写函数计算一个数的阶乘</h4>
+                    <p>要求：</p>
+                    <ul>
+                        <li>函数名为 factorial</li>
+                        <li>参数为一个整数 n</li>
+                        <li>返回 n 的阶乘</li>
+                        <li>当 n 为 0 时，返回 1</li>
+                    </ul>
+                    <p>请写出你的答案：</p>
+                    <textarea id="exam1-code1" rows="10" cols="80"></textarea>
+                </div>
+                
+                <div class="question">
+                    <h4>2. 编写函数判断一个数是否为质数</h4>
+                    <p>要求：</p>
+                    <ul>
+                        <li>函数名为 is_prime</li>
+                        <li>参数为一个整数 n</li>
+                        <li>如果 n 是质数，返回 True，否则返回 False</li>
+                    </ul>
+                    <p>请写出你的答案：</p>
+                    <textarea id="exam1-code2" rows="10" cols="80"></textarea>
+                </div>
+                
+                <div class="question">
+                    <h4>3. 编写函数反转字符串</h4>
+                    <p>要求：</p>
+                    <ul>
+                        <li>函数名为 reverse_string</li>
+                        <li>参数为一个字符串 s</li>
+                        <li>返回反转后的字符串</li>
+                    </ul>
+                    <p>请写出你的答案：</p>
+                    <textarea id="exam1-code3" rows="10" cols="80"></textarea>
+                </div>
+                
+                <button class="submit-btn" onclick="submitExam('exam1')">提交考试</button>
+                <div id="exam1-result"></div>
+            </div>
+
+            <!-- Python进阶考试 -->
+            <div id="exam2" class="exam-content">
+                <div class="timer" id="exam2-timer">剩余时间：90:00</div>
+                <h3>Python进阶考试</h3>
+                <p>考试内容将在点击开始考试后显示</p>
+                <button class="submit-btn" onclick="submitExam('exam2')">提交考试</button>
+                <div id="exam2-result"></div>
+            </div>
+
+            <!-- 数据分析专项考试 -->
+            <div id="exam3" class="exam-content">
+                <div class="timer" id="exam3-timer">剩余时间：120:00</div>
+                <h3>数据分析专项考试</h3>
+                <p>考试内容将在点击开始考试后显示</p>
+                <button class="submit-btn" onclick="submitExam('exam3')">提交考试</button>
+                <div id="exam3-result"></div>
+            </div>
+        </div>
+    </div>
+    <div class="clear"></div>
+    <footer>
+        <div class="container">
+            <p>Python基础学练测评平台 &copy; 2026</p>
+        </div>
+    </footer>
+    <script>
+        // 本地存储功能
+        function saveData(key, data) {
+            localStorage.setItem(key, JSON.stringify(data));
+        }
+        
+        function loadData(key) {
+            const data = localStorage.getItem(key);
+            return data ? JSON.parse(data) : null;
+        }
+        
+        // 初始化用户数据
+        function initUserData() {
+            const userData = loadData('userData');
+            if (!userData) {
+                saveData('userData', {
+                    username: 'guest',
+                    score: 0,
+                    completedExams: [],
+                    completedPractices: []
+                });
+            }
+        }
+        
+        // 显示考试
+        function startExam(examId) {
+            // 隐藏所有考试
+            const examContents = document.querySelectorAll('.exam-content');
+            examContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            // 显示选中的考试
+            document.getElementById(examId).classList.add('active');
+            // 启动计时器
+            startTimer(examId);
+        }
+        
+        // 启动计时器
+        function startTimer(examId) {
+            let minutes, seconds;
+            switch(examId) {
+                case 'exam1':
+                    minutes = 60;
+                    break;
+                case 'exam2':
+                    minutes = 90;
+                    break;
+                case 'exam3':
+                    minutes = 120;
+                    break;
+            }
+            seconds = 0;
+            
+            const timerElement = document.getElementById(examId + '-timer');
+            const timer = setInterval(() => {
+                seconds--;
+                if (seconds < 0) {
+                    seconds = 59;
+                    minutes--;
+                }
+                
+                if (minutes < 0) {
+                    clearInterval(timer);
+                    timerElement.textContent = '时间到！';
+                    // 自动提交考试
+                    submitExam(examId);
+                } else {
+                    timerElement.textContent = `剩余时间：${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                }
+            }, 1000);
+        }
+        
+        // 提交考试
+        function submitExam(examId) {
+            const resultDiv = document.getElementById(examId + '-result');
+            let score = 0;
+            
+            switch(examId) {
+                case 'exam1':
+                    // 检查选择题
+                    const answers = {
+                        q1: 'A',
+                        q2: 'A',
+                        q3: 'C',
+                        q4: 'B',
+                        q5: 'C',
+                        q6: 'D',
+                        q7: 'D',
+                        q8: 'C',
+                        q9: 'D',
+                        q10: 'A'
+                    };
+                    
+                    for (let i = 1; i <= 10; i++) {
+                        const radioButtons = document.getElementsByName('q' + i);
+                        for (let j = 0; j < radioButtons.length; j++) {
+                            if (radioButtons[j].checked) {
+                                if (radioButtons[j].value === answers['q' + i]) {
+                                    score += 5;
+                                }
+                                break;
+                            }
+                        }
+                    }
+                    
+                    // 检查编程题
+                    try {
+                        // 检查阶乘函数
+                        const code1 = document.getElementById('exam1-code1').value;
+                        const factorial = new Function('n', code1);
+                        if (factorial(5) === 120 && factorial(0) === 1) {
+                            score += 16.67;
+                        }
+                    } catch (e) {
+                        // 代码执行出错，不计分
+                    }
+                    
+                    try {
+                        // 检查质数判断函数
+                        const code2 = document.getElementById('exam1-code2').value;
+                        const is_prime = new Function('n', code2);
+                        if (is_prime(7) === true && is_prime(4) === false) {
+                            score += 16.67;
+                        }
+                    } catch (e) {
+                        // 代码执行出错，不计分
+                    }
+                    
+                    try {
+                        // 检查字符串反转函数
+                        const code3 = document.getElementById('exam1-code3').value;
+                        const reverse_string = new Function('s', code3);
+                        if (reverse_string('hello') === 'olleh' && reverse_string('Python') === 'nohtyP') {
+                            score += 16.67;
+                        }
+                    } catch (e) {
+                        // 代码执行出错，不计分
+                    }
+                    break;
+                
+                case 'exam2':
+                    // 简单模拟进阶考试评分
+                    score = Math.floor(Math.random() * 100);
+                    break;
+                
+                case 'exam3':
+                    // 简单模拟数据分析考试评分
+                    score = Math.floor(Math.random() * 100);
+                    break;
+            }
+            
+            // 显示结果
+            resultDiv.innerHTML = `
+                <div class="result ${score >= 60 ? 'correct' : 'incorrect'}">
+                    <p>考试完成！</p>
+                    <p class="score">你的得分：${score.toFixed(2)}</p>
+                    <p>${score >= 60 ? '恭喜你通过了考试！' : '很遗憾，你没有通过考试，请继续努力。'}</p>
+                </div>
+            `;
+            
+            // 更新用户数据
+            const userData = loadData('userData');
+            if (userData) {
+                if (!userData.completedExams.includes(examId)) {
+                    userData.completedExams.push(examId);
+                    userData.score += Math.floor(score); // 加上考试得分
+                    saveData('userData', userData);
+                }
+            }
+        }
+        
+        // 页面加载时初始化
+        window.onload = function() {
+            initUserData();
+        };
+    </script>
+</body>
+</html>
